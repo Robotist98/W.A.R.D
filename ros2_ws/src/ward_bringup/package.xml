@@ -1,0 +1,22 @@
+<package format="3">
+  <name>ward_bringup</name>
+  <version>0.1.0</version>
+  <description>W.A.R.D bringup</description>
+  <maintainer email="Robotist98@users.noreply.github.com">Robotist98</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>ward_camera</exec_depend>
+  <exec_depend>ward_perception</exec_depend>
+  <exec_depend>ward_visualisation</exec_depend>
+  <exec_depend>ward_diagnostics</exec_depend>
+  <exec_depend>ward_simulation</exec_depend>
+  <exec_depend>ward_hardware</exec_depend>
+  <exec_depend>ward_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

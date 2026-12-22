@@ -1,0 +1,22 @@
+Visualization Manager:
+  Global Options:
+    Fixed Frame: base_link
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+    - Class: rviz_default_plugins/RobotModel
+      Name: WARD assembly
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /simulation/robot_description
+        Durability Policy: Transient Local
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.8
+      Pitch: 0.45
+      Yaw: 0.8
+      Focal Point: {X: 0, Y: 0, Z: 0.34}

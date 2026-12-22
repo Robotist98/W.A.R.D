@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Illustrative dimensions in metres. No measured geometry is available. -->
+<robot name="ward_demo">
+  <material name="slate"><color rgba="0.17 0.24 0.32 1"/></material>
+  <material name="teal"><color rgba="0.04 0.7 0.67 1"/></material>
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.025"/><geometry><cylinder radius="0.16" length="0.05"/></geometry><material name="slate"/></visual>
+  </link>
+  <link name="stand">
+    <visual><origin xyz="0 0 0.09"/><geometry><box size="0.07 0.09 0.18"/></geometry><material name="teal"/></visual>
+  </link>
+  <joint name="turntable" type="continuous">
+    <parent link="base_link"/><child link="stand"/><origin xyz="0 0 0.05"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="sensor">
+    <visual><geometry><box size="0.15 0.11 0.08"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0.075 0 0"/><geometry><sphere radius="0.03"/></geometry><material name="teal"/></visual>
+  </link>
+  <joint name="tilt" type="revolute">
+    <parent link="stand"/><child link="sensor"/><origin xyz="0 0 0.22"/><axis xyz="0 1 0"/>
+    <limit lower="-0.4" upper="0.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

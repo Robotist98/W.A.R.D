@@ -1,0 +1,17 @@
+camera:
+  ros__parameters:
+    fps: 30.0
+    frame_id: camera_optical_frame
+    jetson_decoder: false
+perception:
+  ros__parameters:
+    confidence: 0.3
+    iou: 0.45
+    image_size: 640
+    device: cpu
+visualisation:
+  ros__parameters:
+    display: false
+diagnostics:
+  ros__parameters:
+    stale_seconds: 1.0

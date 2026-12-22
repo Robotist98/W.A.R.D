@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<!-- Fixed display model. Meshes use the STEP assembly coordinates in mm. -->
+<robot name="ward">
+  <material name="slate"><color rgba="0.34 0.42 0.5 1"/></material>
+  <material name="aluminium"><color rgba="0.76 0.79 0.82 1"/></material>
+  <material name="teal"><color rgba="0.08 0.55 0.53 1"/></material>
+  <link name="base_link"/>
+  <joint name="cad_placement" type="fixed">
+    <parent link="base_link"/>
+    <child link="cad_origin"/>
+    <!-- STEP +Y is up. Centre the base footprint and put its bottom at Z=0. -->
+    <origin xyz="-0.12994 -0.27503 0.1749" rpy="1.5707963267948966 0 0"/>
+  </joint>
+  <link name="cad_origin"/>
+  <joint name="fixed_pitch_movement" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="pitch_movement"/>
+  </joint>
+  <link name="pitch_movement">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/pitch_movement.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="slate"/>
+    </visual>
+  </link>
+  <joint name="fixed_extrusion_140" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="extrusion_140"/>
+  </joint>
+  <link name="extrusion_140">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/extrusion_140.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="aluminium"/>
+    </visual>
+  </link>
+  <joint name="fixed_pitch_motor_mount" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="pitch_motor_mount"/>
+  </joint>
+  <link name="pitch_motor_mount">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/pitch_motor_mount.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="teal"/>
+    </visual>
+  </link>
+  <joint name="fixed_yaw_base_support" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="yaw_base_support"/>
+  </joint>
+  <link name="yaw_base_support">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/yaw_base_support.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="aluminium"/>
+    </visual>
+  </link>
+  <joint name="fixed_realsense_mount" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="realsense_mount"/>
+  </joint>
+  <link name="realsense_mount">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/realsense_mount.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="teal"/>
+    </visual>
+  </link>
+  <joint name="fixed_yaw_base" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="yaw_base"/>
+  </joint>
+  <link name="yaw_base">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/yaw_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="slate"/>
+    </visual>
+  </link>
+  <joint name="fixed_driver_bracket" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="driver_bracket"/>
+  </joint>
+  <link name="driver_bracket">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/driver_bracket.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="teal"/>
+    </visual>
+  </link>
+  <joint name="fixed_pms_holder" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="pms_holder"/>
+  </joint>
+  <link name="pms_holder">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/pms_holder.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="slate"/>
+    </visual>
+  </link>
+  <joint name="fixed_raspberry_pi_holder" type="fixed">
+    <parent link="cad_origin"/>
+    <child link="raspberry_pi_holder"/>
+  </joint>
+  <link name="raspberry_pi_holder">
+    <visual>
+      <geometry>
+        <mesh filename="package://ward_description/meshes/visual/raspberry_pi_holder.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="teal"/>
+    </visual>
+  </link>
+</robot>
